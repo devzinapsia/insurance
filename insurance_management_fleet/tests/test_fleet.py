@@ -75,7 +75,8 @@ class TestFleet(InsuranceAccountingCommon):
         with self.assertRaisesRegex(UserError, "requires a fleet vehicle"):
             self._vehicle_policy([{"name": "Unknown", "license_plate": "ZZ000ZZ"}])
         policy = self._vehicle_policy([{"name": "Truck", "license_plate": "AB123CD"}], policy_number="ACC-2")
-        self.assertEqual(policy.state, "in_force")
+        # A policy of the current year is expiring in its last month.
+        self.assertIn(policy.state, ("in_force", "expiring"))
 
     def test_vehicle_insurance_history_and_insured_today(self):
         policy = self._vehicle_policy([{"name": "Truck", "license_plate": "AB123CD"}])
@@ -116,7 +117,8 @@ class TestFleet(InsuranceAccountingCommon):
 
     def test_link_vehicle_by_hand_on_a_confirmed_policy(self):
         policy = self._vehicle_policy([{"name": "Unknown", "license_plate": "ZZ000ZZ"}])
-        self.assertEqual(policy.state, "in_force")
+        # A policy of the current year is expiring in its last month.
+        self.assertIn(policy.state, ("in_force", "expiring"))
         action = policy.action_open_vehicle_link()
         wizard = self.env["insurance.policy.vehicle.link"].with_context(**action["context"]).create({})
         self.assertEqual(wizard.line_ids.object_id, policy.object_ids)

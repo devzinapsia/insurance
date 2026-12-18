@@ -3647,6 +3647,16 @@ msgid ""
 msgstr "La cuota %(installment)s de la póliza %(policy)s ya tiene el pago %(payment)s: no se puede compensar con el siniestro."
 
 #. module: insurance_management
+#. odoo-python
+#: code:addons/insurance_management/models/insurance_installment.py:0
+msgid ""
+"Installment %(installment)s: payment %(payment)s replaces the cancelled or "
+"rejected payment %(previous)s."
+msgstr ""
+"Cuota %(installment)s: el pago %(payment)s reemplaza al pago cancelado o "
+"rechazado %(previous)s."
+
+#. module: insurance_management
 #: model:ir.model.fields,help:insurance_management.field_account_bank_statement_line__insurance_installment_id
 #: model:ir.model.fields,help:insurance_management.field_account_move__insurance_installment_id
 msgid ""
@@ -4828,10 +4838,11 @@ msgstr "No hay pagos para generar: las cuotas necesitan una factura publicada y 
 #: code:addons/insurance_management/models/insurance_installment.py:0
 msgid ""
 "No payment was generated: the installments need a posted bill, a payment "
-"mode other than manual, and no payment yet."
+"mode other than manual, and no payment yet (or a cancelled or rejected one)."
 msgstr ""
 "No se generó ningún pago: las cuotas necesitan una factura publicada, un "
-"medio de pago distinto de manual y no tener pago todavía."
+"medio de pago distinto de manual y no tener pago todavía (o tener uno "
+"cancelado o rechazado)."
 
 #. module: insurance_management
 #: model_terms:ir.actions.act_window,help:insurance_management.insurance_policy_expiration_action

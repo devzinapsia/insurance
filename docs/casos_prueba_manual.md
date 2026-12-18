@@ -41,7 +41,7 @@ Convenciones:
 
 ### 0.1 Instalación y permisos
 1. Verificar en **Aplicaciones** que estén instalados *Gestión de seguros*
-   (19.0.3.0.7) y, si la base tiene Contabilidad Enterprise, cheques y los
+   (19.0.3.0.8) y, si la base tiene Contabilidad Enterprise, cheques y los
    pagos de adhoc, los puentes *Gestión de seguros - Diferidos de
    Enterprise*, *Gestión de seguros - Cheques propios* y *Gestión de
    seguros - Pagos de adhoc*. Con Flota, Empleados, Ventas y Proyectos
@@ -322,16 +322,21 @@ la cuenta de gasto y no aparece la pestaña Devengamiento.
 2. Abrir el pago de la última cuota vencida (campo *Pago* de la cuota):
    **Restablecer a borrador** y **Cancelar**.
 3. Ejecutar de nuevo el proceso de cuotas.
-4. Desde la factura, **Pagar** solo el vencimiento de esa cuota (diario de
-   banco, fecha de hoy).
+4. En la póliza, pestaña Cuotas, **Generar pagos**.
+5. Repetir con la cuota anterior, pero en el paso 2 marcar el pago como
+   enviado y pulsar **Rechazar**; en el paso 4, seleccionar la cuota en
+   **Seguros › Pólizas › Cuotas** y usar **Acciones › Generar pagos**.
 
 **Esperado**:
-- Al cancelar el pago, la cuota vuelve a *Pendiente* y la factura tiene ese
-  vencimiento abierto.
+- Al cancelar o rechazar el pago, su asiento queda anulado, la cuota vuelve a
+  *Pendiente* y la factura tiene ese vencimiento abierto.
 - El proceso la marca *Vencida*, la póliza figura *Con deuda* y sale el
-  correo *Cuota vencida impaga*. No genera un débito nuevo.
-- Al validar el pago del paso 4, la cuota pasa a *Pagada* y la póliza deja
-  de figurar con deuda. El campo *Pago* sigue mostrando el pago cancelado.
+  correo *Cuota vencida impaga*. El proceso **no** genera un débito nuevo.
+- **Generar pagos** crea un pago nuevo con fecha de hoy, la cuota pasa a
+  *Pagada* y la póliza deja de figurar con deuda. En el chatter de la póliza
+  queda la nota "el pago … reemplaza al pago cancelado o rechazado …".
+- Un segundo **Generar pagos** no crea nada (avisa que no hay pagos para
+  generar).
 
 ---
 

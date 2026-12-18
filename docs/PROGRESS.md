@@ -766,6 +766,31 @@ Stages (confirmed 2026-11-11; status updated at the end of each stage):
 | (i) | Dashboard | Done 2026-11-11 (227 Community tests OK with every bridge installed; i18n/docs in (j)) |
 | (j) | i18n, migration, upgrade with data, guide (claims, sureties, fleet, HR, accounting setup), manual test cases | Done 2026-11-11 |
 
+### 19.0.3.0.8 — Rejected automatic debits (2026-12-18, Lara feedback)
+- Decision (user, 2026-12-18): fix both gaps found when a debit is rejected
+  for lack of funds.
+- `_can_generate_payment(retry=False)` / `_generate_payment(retry=False)`:
+  with `retry=True` a `payment_id` in state canceled or rejected counts as
+  absent and is replaced; the replacement is logged on the policy chatter.
+  Only the user actions retry ("Generate payments" on the policy and the
+  installment list action); the daily cron and posting a bill never do,
+  because the bank did not debit (an automatic retry would book a payment
+  that did not happen).
+- `account.payment.action_reject`: for payments linked to an installment the
+  journal entry is cancelled (`button_cancel`, which unreconciles) and the
+  payment kept as rejected; other payments keep the core behaviour (entry
+  posted). Core only sets the state.
+- Tests: `test_rejected_debit_cancelled_and_debited_again`,
+  `test_rejected_debit_reject_button`,
+  `test_reject_other_payment_keeps_core_behaviour` (the first two fail on the
+  old code); bridge `test_rejected_debit_debited_again` with
+  `account_payment_pro` (grupolara's ingadhoc/OCA on the addons path).
+- Guide 14_pagos "Débito automático rechazado" rewritten; manual case 3.9.
+- Tests made robust to December: three tests asserted `in_force` on a policy
+  of the current calendar year, which is `expiring` in its last month (failed
+  on 2026-12-18); they now accept both. 249 tests OK (every bridge but
+  payment_pro) + 5 payment_pro bridge tests OK.
+
 ### 19.0.3.0.7 — Cancellation accrual, late documents, labels (2026-11-23/28, user questions and requests)
 - Decision (user, 2026-11-23): a cancellation on the 20th with its credit
   note must leave the cancellation month with only the covered days. Design
@@ -961,7 +986,7 @@ Stages (confirmed 2026-11-11; status updated at the end of each stage):
 | 16 | Dashboard titles and indicators; policy "Cubierta hoy" -> "Está vigente" | See 19.0.3.0.7 notes | 19.0.3.0.7 |
 | 17 | Lara (2026-12-18): branch "Traslado de mercadería" | Already exists: `insurance_branch_cargo`, "Transporte de mercaderías", code TM, object type Property (noupdate: the client can rename it in Branches). "Mercadería" is also an insurable item type | — |
 | 18 | Lara: "garantía de oferta" | It is the surety type Mantenimiento de oferta (`bid`), no new branch or type. Guide: synonym in 01a/18 and an example with how it ends (lost tender: release + returned; won: new performance bond, release the bid one; extension: change obligation end) | docs only |
-| 19 | Lara: automatic debit rejected for lack of funds | Probed on core Odoo (2026-12-18): Reset to draft + Cancel unreconciles and the installment goes back to Pending, then Overdue + notice. **Gaps:** `_can_generate_payment` needs `not payment_id`, so the cron and "Generar pagos" never retry the debit after a cancelled/rejected payment; core "Reject" keeps the reconciliation, so the installment stays Paid. Guide documents today's flow (cancel, pay from the bill, never use Reject). Fix (treat canceled/rejected `payment_id` as absent, cron vs manual retry) **pending user decision**. Not probed with `account_payment_pro` (its `action_draft` removes partials, consistent) | docs only |
+| 19 | Lara: automatic debit rejected for lack of funds | Probed on core Odoo (2026-12-18): cancel left the installment without a way to debit again (`_can_generate_payment` needed `not payment_id`) and core "Reject" kept the entry reconciled (installment stayed Paid). Fixed on user request (2026-12-18), see 19.0.3.0.8 | 19.0.3.0.8 |
 | 20 | Lara: should a claim ask for a collection journal? | No: the approval entry uses the claims journal of the settings; the bank is chosen when collecting (bank reconciliation or Registrar cobro); offsets and direct payments never touch a bank. One line added to 17_siniestros | docs only |
 
 ## Open ambiguities (Paso 0, Fase 1)

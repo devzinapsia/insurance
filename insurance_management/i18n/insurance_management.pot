@@ -3227,6 +3227,14 @@ msgid ""
 msgstr ""
 
 #. module: insurance_management
+#. odoo-python
+#: code:addons/insurance_management/models/insurance_installment.py:0
+msgid ""
+"Installment %(installment)s: payment %(payment)s replaces the cancelled or "
+"rejected payment %(previous)s."
+msgstr ""
+
+#. module: insurance_management
 #: model:ir.model.fields,help:insurance_management.field_account_bank_statement_line__insurance_installment_id
 #: model:ir.model.fields,help:insurance_management.field_account_move__insurance_installment_id
 msgid ""
@@ -4366,7 +4374,7 @@ msgstr ""
 #: code:addons/insurance_management/models/insurance_installment.py:0
 msgid ""
 "No payment was generated: the installments need a posted bill, a payment "
-"mode other than manual, and no payment yet."
+"mode other than manual, and no payment yet (or a cancelled or rejected one)."
 msgstr ""
 
 #. module: insurance_management

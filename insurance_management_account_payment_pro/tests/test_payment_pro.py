@@ -49,6 +49,32 @@ class TestPaymentPro(InsuranceAccountingCommon):
         self._assert_only_installment_paid(first, first.payment_id)
         self.assertFalse(installments[1].move_line_id.reconciled)
 
+    def test_rejected_debit_debited_again(self):
+        """Rejected (or cancelled) debit: the installment is unpaid again and
+        "Generate payments" replaces it with a debit of its installment only."""
+        policy = self._policy(payment_mode_id=self.debit_mode.id)
+        installments = self._installments(policy, count=2, first_due_date=date(self.year, 1, 10))
+        self._post_bill(policy)
+        first = installments[0]
+        self.env["insurance.installment"]._process_daily_batch(installments, first.due_date)
+        rejected = first.payment_id
+        rejected.action_reject()
+        self.assertEqual(rejected.state, "rejected")
+        self.assertFalse(first.move_line_id.reconciled)
+        self.assertEqual(first.state, "pending")
+        policy.with_context(insurance_today=first.due_date).action_generate_payments()
+        self.assertNotEqual(first.payment_id, rejected)
+        self._assert_only_installment_paid(first, first.payment_id)
+        # Cancelled the adhoc way (reset to draft, cancel): same result.
+        retry = first.payment_id
+        retry.action_draft()
+        retry.action_cancel()
+        self.assertEqual(first.state, "pending")
+        policy.with_context(insurance_today=first.due_date).action_generate_payments()
+        self.assertNotEqual(first.payment_id, retry)
+        self._assert_only_installment_paid(first, first.payment_id)
+        self.assertFalse(installments[1].move_line_id.reconciled)
+
     def test_install_fixes_existing_draft_payments(self):
         policy = self._policy(payment_mode_id=self.draft_debit_mode.id)
         installments = self._installments(policy, count=2)

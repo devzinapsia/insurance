@@ -232,3 +232,20 @@ class AccountPayment(models.Model):
         for installment in installments:
             installment._reconcile_with_payment(installment.payment_id)
         return res
+
+    def action_reject(self):
+        """A rejected payment of an installment (e.g. an automatic debit
+        rejected for lack of funds) paid nothing: its journal entry is
+        cancelled, which undoes the reconciliation with the bill, so the
+        installment is unpaid again. Core keeps the entry posted and
+        reconciled. Other payments keep the core behaviour."""
+        installments = self.env["insurance.installment"].sudo().search([("payment_id", "in", self.ids)])
+        res = super().action_reject()
+        payments = self.filtered(lambda p: p in installments.payment_id)
+        moves = payments.move_id.filtered(lambda m: m.state == "posted")
+        if moves:
+            # button_cancel unreconciles the lines and marks the payments
+            # cancelled: keep them as rejected.
+            moves.button_cancel()
+            payments.state = "rejected"
+        return res

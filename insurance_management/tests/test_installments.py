@@ -229,6 +229,80 @@ class TestInstallmentPayments(InsuranceAccountingCommon):
         # Debit (automatic debit, section 8.4): payable against the bank outstanding account.
         self.assertEqual(self._amls(payment.move_id, self.outstanding), (0.0, first.amount))
 
+    def _rejected_debit_setup(self):
+        policy = self._policy()
+        installments = self._installments(policy, count=3)
+        self._post_bill(policy)
+        first = installments[0]
+        self.env["insurance.installment"]._process_daily_batch(installments, first.due_date)
+        self.assertEqual(first.state, "paid")
+        return policy, installments, first
+
+    def test_rejected_debit_cancelled_and_debited_again(self):
+        policy, installments, first = self._rejected_debit_setup()
+        rejected = first.payment_id
+        # Debit rejected for lack of funds: the payment is cancelled.
+        rejected.action_draft()
+        rejected.action_cancel()
+        self.assertEqual(rejected.state, "canceled")
+        self.assertFalse(first.move_line_id.reconciled)
+        self.assertEqual(first.state, "pending")
+        # The daily process never debits it again: the bank did not.
+        Installment = self.env["insurance.installment"]
+        Installment._process_daily_batch(installments, first.due_date + relativedelta(days=3))
+        self.assertEqual(first.payment_id, rejected)
+        self.assertEqual(first.state, "overdue")
+        # The insurer debits it again: "Generate payments" replaces it.
+        later = policy.with_context(insurance_today=first.due_date + relativedelta(days=10))
+        later.action_generate_payments()
+        retry = first.payment_id
+        self.assertNotEqual(retry, rejected)
+        self.assertIn(retry.state, ("in_process", "paid"))
+        self.assertEqual(retry.amount, first.amount)
+        self.assertTrue(first.move_line_id.reconciled)
+        self.assertEqual(first.state, "paid")
+        self.assertTrue(
+            policy.message_ids.filtered(lambda m: rejected.display_name in (m.body or "")),
+            "The replacement is logged on the policy",
+        )
+        # Only the installment with the rejected debit: the others are not due.
+        self.assertFalse(installments[1:].payment_id)
+        # Nothing left to replace: a second run does not pay twice.
+        with self.assertRaises(UserError):
+            later.action_generate_payments()
+
+    def test_rejected_debit_reject_button(self):
+        policy, installments, first = self._rejected_debit_setup()
+        rejected = first.payment_id
+        move = rejected.move_id
+        rejected.action_reject()
+        self.assertEqual(rejected.state, "rejected")
+        self.assertEqual(move.state, "cancel", "A rejected debit paid nothing")
+        self.assertFalse(first.move_line_id.reconciled)
+        self.assertEqual(first.state, "pending")
+        # Paid by hand with the installment action (same replacement).
+        action = first.action_generate_payment()
+        retry = first.payment_id
+        self.assertEqual(action["domain"], [("id", "in", retry.ids)])
+        self.assertNotEqual(retry, rejected)
+        self.assertEqual(first.state, "paid")
+
+    def test_reject_other_payment_keeps_core_behaviour(self):
+        payment = self.env["account.payment"].create(
+            {
+                "payment_type": "outbound",
+                "partner_type": "supplier",
+                "partner_id": self.insurer.id,
+                "amount": 100.0,
+                "journal_id": self.debit_mode.journal_id.id,
+                "payment_method_line_id": self.debit_mode.payment_method_line_id.id,
+            }
+        )
+        payment.action_post()
+        payment.action_reject()
+        self.assertEqual(payment.state, "rejected")
+        self.assertEqual(payment.move_id.state, "posted")
+
     def test_draft_payment_reconciled_when_posted(self):
         policy = self._policy(payment_mode_id=self.draft_debit_mode.id)
         installments = self._installments(policy, count=2)

@@ -249,11 +249,18 @@ class InsuranceInstallment(models.Model):
             "invoice_ids": [fields.Command.set(line.move_id.ids)],
         }
 
-    def _can_generate_payment(self):
+    def _can_generate_payment(self, retry=False):
+        """Whether a payment can be generated for the installment.
+
+        :param retry: also replace a cancelled or rejected payment (e.g. an
+            automatic debit rejected for lack of funds). Only when a user asks
+            for it: the daily process never retries, the bank did not debit.
+        """
         self.ensure_one()
+        payment = self.payment_id
         return bool(
             self.state in ("pending", "overdue")
-            and not self.payment_id
+            and (not payment or (retry and payment.state in ("canceled", "rejected")))
             and self.payment_mode_id
             and self.payment_mode_id.payment_type != "manual"
             and self.move_line_id
@@ -261,17 +268,32 @@ class InsuranceInstallment(models.Model):
             and not self.move_line_id.reconciled
         )
 
-    def _generate_payment(self):
+    def _generate_payment(self, retry=False):
         """Create the payment of the installment from its payment mode, and
         post it when the mode says so; otherwise it stays as a draft to review.
         Either way it is reconciled with the installment when posted (see
         account.payment.action_post). Bridge modules extend
-        ``_get_payment_values`` (e.g. own deferred checks)."""
+        ``_get_payment_values`` (e.g. own deferred checks).
+
+        :param retry: replace a cancelled or rejected payment (see
+            ``_can_generate_payment``); the replacement is logged on the policy.
+        """
         self.ensure_one()
-        if not self._can_generate_payment():
+        if not self._can_generate_payment(retry=retry):
             return self.env["account.payment"]
+        previous = self.payment_id
         payment = self.env["account.payment"].create(self._get_payment_values())
         self.with_context(insurance_installment_system=True).payment_id = payment
+        if previous:
+            self.policy_id.message_post(
+                body=self.env._(
+                    "Installment %(installment)s: payment %(payment)s replaces the cancelled or rejected "
+                    "payment %(previous)s.",
+                    installment=self.name,
+                    payment=payment.display_name,
+                    previous=previous.display_name,
+                )
+            )
         self._after_payment_created(payment)
         if self.payment_mode_id.payment_state == "posted":
             payment.action_post()
@@ -294,31 +316,33 @@ class InsuranceInstallment(models.Model):
             (payment_lines + line).reconcile()
 
     @api.model
-    def _process_scheduled_payments(self, installments):
+    def _process_scheduled_payments(self, installments, retry=False):
         """Generate the future-dated payments of deferred check and scheduled
-        transfer installments, each in its own savepoint."""
+        transfer installments, each in its own savepoint. ``retry`` replaces
+        cancelled or rejected payments (only when a user asks for it)."""
         created = self.env["account.payment"]
         for installment in installments.filtered(
             lambda i: i.payment_mode_id.payment_type in ("deferred_check", "scheduled_transfer")
         ):
             try:
                 with self.env.cr.savepoint():
-                    created |= installment._generate_payment()
+                    created |= installment._generate_payment(retry=retry)
             except Exception:
                 _logger.exception("Insurance payment generation failed for installment %s", installment.id)
         return created
 
     @api.model
-    def _process_due_debits(self, installments, today):
+    def _process_due_debits(self, installments, today, retry=False):
         """Payments of the automatic debits due by ``today``, each in its own
-        savepoint (the same ones the daily process pays)."""
+        savepoint (the same ones the daily process pays). ``retry`` replaces
+        cancelled or rejected debits (only when a user asks for it)."""
         created = self.env["account.payment"]
         for installment in installments.filtered(
             lambda i: i.payment_mode_id.payment_type == "automatic_debit" and i.due_date <= today
         ):
             try:
                 with self.env.cr.savepoint():
-                    created |= installment._generate_payment()
+                    created |= installment._generate_payment(retry=retry)
             except Exception:
                 _logger.exception("Insurance automatic debit failed for installment %s", installment.id)
         return created
@@ -391,12 +415,12 @@ class InsuranceInstallment(models.Model):
     def action_generate_payment(self):
         payments = self.env["account.payment"]
         for installment in self:
-            payments |= installment._generate_payment()
+            payments |= installment._generate_payment(retry=True)
         if not payments:
             raise UserError(
                 self.env._(
                     "No payment was generated: the installments need a posted bill, a payment "
-                    "mode other than manual, and no payment yet."
+                    "mode other than manual, and no payment yet (or a cancelled or rejected one)."
                 )
             )
         return {

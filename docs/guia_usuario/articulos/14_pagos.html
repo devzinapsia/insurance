@@ -10,7 +10,7 @@
 </tbody>
 </table>
 <p>Cada pago generado para una cuota paga <strong>solo esa cuota</strong>: queda vinculado a su factura y, con los pagos de adhoc (pestaña <em>Deudas</em> de la orden de pago), lista únicamente el vencimiento de esa cuota, no todas las deudas con la aseguradora. Al validarlo se concilia con la cuota y las demás facturas de la aseguradora siguen abiertas. El vínculo con la cuota se ve en la cuota (campo <em>Pago</em>), no en el pago.</p>
-<p>Si hace falta, <strong>Generar pagos</strong> (en la pestaña Cuotas, o desde la lista de cuotas en el menú Acciones) crea los pagos que falten: los de cheque diferido y transferencia programada, y los débitos automáticos ya vencidos (sin esperar al proceso diario). Los débitos que todavía no vencen se pagan en su fecha. Nunca se paga dos veces la misma cuota.</p>
+<p>Si hace falta, <strong>Generar pagos</strong> (en la pestaña Cuotas, o desde la lista de cuotas en el menú Acciones) crea los pagos que falten: los de cheque diferido y transferencia programada, y los débitos automáticos ya vencidos (sin esperar al proceso diario). Los débitos que todavía no vencen se pagan en su fecha. También reemplaza un pago <strong>cancelado o rechazado</strong> por uno nuevo (ver <em>Débito automático rechazado</em>). Nunca se paga dos veces la misma cuota.</p>
 <h2>Vencimientos, pagos e imputación</h2>
 <p>Los vencimientos de la factura <strong>no son pagos</strong>: son la <strong>deuda</strong> con la aseguradora, partida en fechas. Los pagos son asientos aparte que se <strong>imputan</strong> contra esa deuda.</p>
 <h3>1. La factura: una deuda con un vencimiento por cuota</h3>
@@ -66,24 +66,23 @@
 <h3>1. Anular el pago rechazado</h3>
 <ol>
 <li>Abra el pago desde la cuota (campo <em>Pago</em>) o desde la factura.</li>
-<li>Pulse <strong>Restablecer a borrador</strong> y después <strong>Cancelar</strong>. Se deshace la imputación: la factura vuelve a tener ese vencimiento abierto.</li>
+<li>Pulse <strong>Rechazar</strong> (si el pago figura como enviado), o <strong>Restablecer a borrador</strong> y después <strong>Cancelar</strong>. Cualquiera de los dos anula el asiento del pago y deshace la imputación: la factura vuelve a tener ese vencimiento abierto.</li>
 <li>La cuota vuelve a <strong>Pendiente</strong>. Como su vencimiento ya pasó, el proceso diario la marca <strong>Vencida</strong>, la póliza figura <strong>Con deuda</strong> y se envía el correo <em>Cuota vencida impaga</em>.</li>
 </ol>
-<div class="alert alert-warning" role="alert"><p>No use el botón <strong>Rechazar</strong> del pago: deja la imputación hecha y la cuota sigue figurando <strong>Pagada</strong>. Use siempre <em>Restablecer a borrador</em> y <em>Cancelar</em>.</p></div>
+<p>El proceso diario <strong>no vuelve a debitar</strong> esa cuota por su cuenta, porque el banco no la debitó: el pago nuevo lo decide usted.</p>
 <p>Si el extracto bancario muestra el débito y su devolución, Contabilidad concilia los dos movimientos contra una misma cuenta transitoria, porque se anulan entre sí.</p>
 <h3>2. Registrar el pago nuevo</h3>
-<p>El módulo no vuelve a generar el débito de esa cuota: el pago nuevo se registra a mano, según cómo se pague.</p>
 <table class="table table-bordered">
 <thead><tr><th>Cómo se paga</th><th>Qué se hace</th></tr></thead>
 <tbody>
-<tr><td>Transferencia, cheque o pago en la aseguradora</td><td>En la factura, <strong>Pagar</strong>, dejando solo el vencimiento de esa cuota (como en el pago manual). Al validar, la cuota pasa a <strong>Pagada</strong>.</td></tr>
-<tr><td>La aseguradora reintenta el débito</td><td>Cuando el banco lo debita, registre el pago de la misma forma: <strong>Pagar</strong> desde la factura con el diario del débito y la fecha real.</td></tr>
-<tr><td>La aseguradora lo suma al débito de la cuota siguiente</td><td>El débito automático de la cuota siguiente cubre solo esa cuota. La deuda atrasada se paga con <strong>Pagar</strong> desde la factura, por la diferencia que debitó el banco.</td></tr>
+<tr><td>La aseguradora reintenta el débito</td><td>Cuando el banco lo debita, pulse <strong>Generar pagos</strong> en la póliza (pestaña Cuotas), o en la lista de cuotas seleccione la cuota y use <strong>Acciones › Generar pagos</strong>. Se crea un pago nuevo con el medio de pago de la cuota y la fecha de hoy, que reemplaza al rechazado; queda una nota en el chatter de la póliza.</td></tr>
+<tr><td>Transferencia, cheque o pago en la aseguradora</td><td>En la factura, pulse <strong>Pagar</strong> dejando solo el vencimiento de esa cuota (como en el pago manual), con el diario y la fecha reales. Al validar, la cuota pasa a <strong>Pagada</strong>. Si las cuotas siguientes también se van a pagar así, cambie su <strong>medio de pago</strong> (por ejemplo, a <em>Manual</em>).</td></tr>
+<tr><td>La aseguradora lo suma al débito de la cuota siguiente</td><td>El débito automático de la cuota siguiente cubre solo esa cuota. Para la atrasada, use <strong>Generar pagos</strong> el día del débito, como en el reintento.</td></tr>
 </tbody>
 </table>
 <ul>
-<li>El campo <em>Pago</em> de la cuota sigue mostrando el pago cancelado, como historial. El estado de la cuota se toma de la factura: pasa a <strong>Pagada</strong> cuando se concilia su vencimiento.</li>
-<li>Si la cuota se va a seguir pagando de otra forma, cambie su <strong>medio de pago</strong> (por ejemplo, a <em>Manual</em>).</li>
+<li>Si el medio de pago genera los pagos <strong>en borrador</strong>, revise la fecha del pago nuevo antes de validarlo.</li>
+<li>El pago rechazado queda en Contabilidad como historial, con su asiento anulado. La cuota muestra en <em>Pago</em> el último pago.</li>
 <li>Si la aseguradora cobra un recargo por el atraso, llega aparte (en la factura siguiente o en una factura propia) y se registra como tal: no modifica la cuota.</li>
 </ul>
 

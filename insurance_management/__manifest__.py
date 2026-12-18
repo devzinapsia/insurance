@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros",
-    "version": "19.0.3.0.7",
+    "version": "19.0.3.0.8",
     "summary": "Pólizas de seguro contratadas por la empresa: vigencias, "
     "renovaciones, alertas, endosos, cuotas, pagos, devengamiento, siniestros y cauciones.",
     "author": "Zinapsia",

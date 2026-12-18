@@ -2099,11 +2099,13 @@ class InsurancePolicy(models.Model):
     def action_generate_payments(self):
         """(Re)generate the payments of the installments ready to be paid by
         deferred check or scheduled transfer, and the automatic debits already
-        due (what the daily process would pay, without waiting for it)."""
+        due (what the daily process would pay, without waiting for it).
+        Cancelled or rejected payments are replaced (e.g. a debit rejected for
+        lack of funds that the insurer debits again)."""
         self.ensure_one()
         Installment = self.env["insurance.installment"]
-        payments = Installment._process_scheduled_payments(self.installment_ids)
-        payments |= Installment._process_due_debits(self.installment_ids, self._get_today())
+        payments = Installment._process_scheduled_payments(self.installment_ids, retry=True)
+        payments |= Installment._process_due_debits(self.installment_ids, self._get_today(), retry=True)
         if not payments:
             raise UserError(
                 self.env._(

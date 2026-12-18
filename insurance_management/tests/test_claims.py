@@ -309,7 +309,8 @@ class TestClaims(InsuranceClaimCommon):
         claim.action_approve()
         endorsement = self.env["insurance.endorsement"].browse(claim.action_remove_object()["res_id"])
         endorsement.action_confirm()
-        self.assertEqual(policy.state, "in_force")
+        # A policy of the current year is expiring in its last month.
+        self.assertIn(policy.state, ("in_force", "expiring"))
         self.assertEqual(len(policy.object_ids.filtered(lambda o: o.state == "active")), 1)
         action = claim.action_insure_replacement()
         replacement = self.env["insurance.endorsement"].browse(action["res_id"])
