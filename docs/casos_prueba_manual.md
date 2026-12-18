@@ -315,6 +315,24 @@ póliza y un clic en el **Asiento** abre el asiento contable.
 Póliza con método *Sin devengamiento (gasto directo)*: la factura va directo a
 la cuenta de gasto y no aparece la pestaña Devengamiento.
 
+### 3.9 Débito automático rechazado
+1. Póliza con medio *Débito automático*, vigencia desde hace 2 meses, 12
+   cuotas, factura publicada. Ejecutar a mano el proceso de cuotas: las
+   cuotas vencidas quedan *Pagadas* con su pago.
+2. Abrir el pago de la última cuota vencida (campo *Pago* de la cuota):
+   **Restablecer a borrador** y **Cancelar**.
+3. Ejecutar de nuevo el proceso de cuotas.
+4. Desde la factura, **Pagar** solo el vencimiento de esa cuota (diario de
+   banco, fecha de hoy).
+
+**Esperado**:
+- Al cancelar el pago, la cuota vuelve a *Pendiente* y la factura tiene ese
+  vencimiento abierto.
+- El proceso la marca *Vencida*, la póliza figura *Con deuda* y sale el
+  correo *Cuota vencida impaga*. No genera un débito nuevo.
+- Al validar el pago del paso 4, la cuota pasa a *Pagada* y la póliza deja
+  de figurar con deuda. El campo *Pago* sigue mostrando el pago cancelado.
+
 ---
 
 ## Nivel 4 — Endosos
@@ -769,6 +787,23 @@ sí puede aprobar uno sin importe.
 Seguros aparecen con la etiqueta *Póliza de seguro* / *Siniestro* y la
 aseguradora; el usuario no miembro no ve la carpeta y, una vez agregado, la
 ve con todos sus archivos; el documento en la papelera sigue en la póliza.
+
+### 8.14 Garantía de oferta
+1. Póliza en el ramo *Caución*, tipo de renovación **Hasta liberación**,
+   pestaña **Caución**: beneficiario (el organismo que licita), tipo
+   *Mantenimiento de oferta*, obligación = número de licitación, monto
+   garantizado, fin de la obligación = fecha de adjudicación. Confirmar y
+   **Entregada al beneficiario**.
+2. Caso "no gana": cargar la constancia de liberación, **Liberar** y
+   **Devuelta a la aseguradora**.
+3. Caso "gana": en otra garantía de oferta, crear una póliza nueva de caución
+   tipo *Cumplimiento de contrato* con el mismo beneficiario y liberar la de
+   oferta.
+
+**Esperado**: la garantía de oferta sigue el mismo ciclo que cualquier
+caución; en **Seguros › Pólizas › Cauciones**, agrupando por tipo, se ven
+por separado las de mantenimiento de oferta y las de cumplimiento de
+contrato del mismo beneficiario.
 
 ---
 

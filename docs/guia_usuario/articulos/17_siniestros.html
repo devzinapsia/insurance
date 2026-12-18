@@ -60,6 +60,7 @@
 <ul>
 <li><strong>En la conciliación bancaria</strong>: cuando entra la transferencia, Odoo propone el crédito solo, si el concepto del banco menciona el número interno o el de la aseguradora, o por aseguradora e importe exacto. Al conciliar, el siniestro pasa a <strong>Cobrado</strong> y guarda la fecha de cobro.</li>
 <li><strong>Registrando el cobro</strong>: botón <strong>Registrar cobro</strong> del siniestro (elija el diario de banco y la fecha). También sirve el recibo de cliente de adhoc a nombre de la aseguradora, que toma ese crédito.</li>
+<li>No hace falta elegir un diario de cobro al cargar o aprobar el siniestro: el asiento de aprobación va al diario de siniestros de los ajustes, y el banco se decide recién al cobrar (el de la conciliación bancaria o el que elija en <strong>Registrar cobro</strong>). Una compensación o un pago directo al taller no pasan por el banco.</li>
 <li><strong>Cobro parcial</strong>: el siniestro sigue aprobado con el resto pendiente.</li>
 <li><strong>Cobro menor</strong>: si la aseguradora no va a pagar el resto, <strong>Cerrar con diferencia</strong> ajusta lo pendiente contra la cuenta de recupero y cierra el siniestro.</li>
 <li><strong>En moneda extranjera</strong>: el cobro en pesos al tipo de cambio del día genera la diferencia de cambio al conciliar.</li>

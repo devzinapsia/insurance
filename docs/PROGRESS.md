@@ -959,6 +959,10 @@ Stages (confirmed 2026-11-11; status updated at the end of each stage):
 | 14 | What happens to the accrual on a cancellation? Cancellation on the 20th + credit note must prorate the month | Refund accrues in the cancellation month (or the month received if already accrued); late documents caught up in the first open month | 19.0.3.0.7 |
 | 15 | Guide: remove "Novedades por versión" | Article removed from the guide and the ZIP | 19.0.3.0.7 |
 | 16 | Dashboard titles and indicators; policy "Cubierta hoy" -> "Está vigente" | See 19.0.3.0.7 notes | 19.0.3.0.7 |
+| 17 | Lara (2026-12-18): branch "Traslado de mercadería" | Already exists: `insurance_branch_cargo`, "Transporte de mercaderías", code TM, object type Property (noupdate: the client can rename it in Branches). "Mercadería" is also an insurable item type | — |
+| 18 | Lara: "garantía de oferta" | It is the surety type Mantenimiento de oferta (`bid`), no new branch or type. Guide: synonym in 01a/18 and an example with how it ends (lost tender: release + returned; won: new performance bond, release the bid one; extension: change obligation end) | docs only |
+| 19 | Lara: automatic debit rejected for lack of funds | Probed on core Odoo (2026-12-18): Reset to draft + Cancel unreconciles and the installment goes back to Pending, then Overdue + notice. **Gaps:** `_can_generate_payment` needs `not payment_id`, so the cron and "Generar pagos" never retry the debit after a cancelled/rejected payment; core "Reject" keeps the reconciliation, so the installment stays Paid. Guide documents today's flow (cancel, pay from the bill, never use Reject). Fix (treat canceled/rejected `payment_id` as absent, cron vs manual retry) **pending user decision**. Not probed with `account_payment_pro` (its `action_draft` removes partials, consistent) | docs only |
+| 20 | Lara: should a claim ask for a collection journal? | No: the approval entry uses the claims journal of the settings; the bank is chosen when collecting (bank reconciliation or Registrar cobro); offsets and direct payments never touch a bank. One line added to 17_siniestros | docs only |
 
 ## Open ambiguities (Paso 0, Fase 1)
 
