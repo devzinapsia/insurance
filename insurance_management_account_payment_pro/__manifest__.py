@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros - Pagos de adhoc",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Las órdenes de pago de las cuotas de seguros pagan solo la "
     "cuota de la factura (account_payment_pro).",
     "author": "Zinapsia",

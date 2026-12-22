@@ -12,3 +12,5 @@ in *Debts*, as when the payment is registered from the bill.
 
 When installed, the draft payments of installments already created get their
 debts fixed the same way.
+
+This version of the module is for Odoo 20.0.
