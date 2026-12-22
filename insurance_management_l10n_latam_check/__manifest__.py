@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros - Cheques propios",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Pago de cuotas de seguros con cheques propios diferidos "
     "(localización latinoamericana).",
     "author": "Zinapsia",

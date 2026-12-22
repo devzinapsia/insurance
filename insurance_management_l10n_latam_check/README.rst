@@ -12,6 +12,8 @@ payable on the installment due date. The payments are created when the bill
 is posted, as drafts to review, so the treasurer only fills in the check
 number and posts them.
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::
