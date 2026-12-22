@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros - Documentos",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Los documentos de las pólizas y los siniestros se centralizan en la "
     "carpeta Seguros de la app Documentos.",
     "author": "Zinapsia",

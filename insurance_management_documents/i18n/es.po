@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-11 00:00+0000\n"
 "PO-Revision-Date: 2026-11-11 00:00+0000\n"
@@ -26,11 +26,6 @@ msgstr "Centralizar los documentos de seguros"
 #: model_terms:ir.ui.view,arch_db:insurance_management_documents.res_config_settings_view_form_insurance_documents
 msgid "Centralize the files of the insurance policies and claims"
 msgstr "Centraliza los archivos de las pólizas y los siniestros"
-
-#. module: insurance_management_documents
-#: model:ir.model,name:insurance_management_documents.model_res_company
-msgid "Companies"
-msgstr "Compañías"
 
 #. module: insurance_management_documents
 #: model:ir.model,name:insurance_management_documents.model_res_config_settings
@@ -103,3 +98,19 @@ msgid ""
 "The files attached to policies and claims also appear in the Documents app, "
 "in the insurance folder."
 msgstr "Los archivos adjuntos a las pólizas y los siniestros también aparecen en la app Documentos, en la carpeta de seguros."
+
+#. module: insurance_management_documents
+#: model:ir.model.fields,field_description:insurance_management_documents.field_insurance_claim__document_count
+#: model:ir.model.fields,field_description:insurance_management_documents.field_insurance_policy__document_count
+msgid "Documents count"
+msgstr "Cantidad de documentos"
+
+#. module: insurance_management_documents
+#: model:ir.model.fields,field_description:insurance_management_documents.field_insurance_documents_mixin__document_count
+msgid "Related Document Count"
+msgstr "Cantidad de documentos relacionados"
+
+#. module: insurance_management_documents
+#: model:ir.model.fields,help:insurance_management_documents.field_insurance_policy__document_count
+msgid "Files attached to the policy, from the Documents tab or the chatter."
+msgstr "Archivos adjuntos a la póliza, desde la pestaña Documentos o el historial."

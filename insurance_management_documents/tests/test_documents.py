@@ -1,8 +1,8 @@
-import base64
 from datetime import date
 
 from odoo import Command
 from odoo.tests import new_test_user, tagged
+from odoo.tools import BinaryBytes
 
 from odoo.addons.insurance_management.tests.common_accounting import InsuranceAccountingCommon
 
@@ -24,7 +24,7 @@ class TestInsuranceDocuments(InsuranceAccountingCommon):
             {
                 ("claim_id" if record._name == "insurance.claim" else "policy_id"): record.id,
                 "document_type_id": self.doc_type.id,
-                "file": base64.b64encode(b"pdf"),
+                "file": BinaryBytes(b"pdf"),
                 "filename": "file.txt",
             }
         )
@@ -88,7 +88,7 @@ class TestInsuranceDocuments(InsuranceAccountingCommon):
     def test_install_hook_documents_existing_files(self):
         policy = self._policy()
         attachment = self.env["ir.attachment"].with_context(no_document=True).create(
-            {"name": "old.txt", "datas": base64.b64encode(b"old"), "res_model": "insurance.policy", "res_id": policy.id}
+            {"name": "old.txt", "raw": b"old", "res_model": "insurance.policy", "res_id": policy.id}
         )
         self.assertFalse(self._document(attachment))
         post_init_hook(self.env)
@@ -103,7 +103,7 @@ class TestInsuranceDocuments(InsuranceAccountingCommon):
         attachment = self.env["ir.attachment"].with_context(no_document=True).create(
             {
                 "name": "Encrypted policy.pdf",
-                "datas": base64.b64encode(b"%PDF-1.4\nnot a readable pdf"),
+                "raw": b"%PDF-1.4\nnot a readable pdf",
                 "mimetype": "application/pdf",
                 "res_model": "insurance.policy",
                 "res_id": policy.id,

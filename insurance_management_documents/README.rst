@@ -17,6 +17,8 @@ both modules are present (also on the update of ``insurance_management``).
 * Moving a document to the trash in Documents keeps the file on the policy;
   deleting it for good deletes it from the policy too.
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::
