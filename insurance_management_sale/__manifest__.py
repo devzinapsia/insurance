@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros - Ventas",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Vincula las cauciones con la orden de venta que garantizan.",
     "author": "Zinapsia",
     "website": "https://www.zinapsia.com",

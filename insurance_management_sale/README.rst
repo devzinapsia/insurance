@@ -11,6 +11,8 @@ present.
 * The sale order shows the *Surety bonds* smart button (the last policy of
   each renewal chain).
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::
