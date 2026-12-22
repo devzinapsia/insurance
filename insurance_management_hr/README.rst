@@ -17,6 +17,8 @@ present.
 * Insurance users without Employees rights see the employee names through
   the public employee data.
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::

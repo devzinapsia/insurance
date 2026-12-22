@@ -12,3 +12,5 @@ present.
   covering them on the date of occurrence.
 * Insurance users without Employees rights see the employee names through
   the public employee data.
+
+This version of the module is for Odoo 20.0.
