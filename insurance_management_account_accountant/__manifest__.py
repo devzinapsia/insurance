@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros - Diferidos de Enterprise",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Devengamiento de primas de seguros con los gastos diferidos "
     "de Odoo Enterprise.",
     "author": "Zinapsia",

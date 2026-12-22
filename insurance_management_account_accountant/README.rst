@@ -13,6 +13,8 @@ deferral start and end dates. Odoo Enterprise then creates the deferral
 entries, so the premium is expensed month by month without the accrual plan of
 the base module.
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::
