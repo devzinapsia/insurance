@@ -1,6 +1,6 @@
 {
     "name": "Gestión de seguros - Flota",
-    "version": "19.0.1.1.1",
+    "version": "20.0.1.1.1",
     "summary": "Vehículos de Flota como objetos asegurados: historial de pólizas y "
     "siniestros del vehículo y vehículos sin seguro vigente.",
     "author": "Zinapsia",
@@ -9,7 +9,7 @@
     "category": "Services/Insurance",
     "depends": ["insurance_management", "fleet"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/insurance_views.xml",
         "views/fleet_vehicle_views.xml",
     ],

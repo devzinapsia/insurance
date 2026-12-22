@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_fleet_vehicle_insurance_user,fleet.vehicle insurance user,fleet.vehicle,insurance_management.group_insurance_user,r,
+access_insurance_policy_vehicle_link_user,insurance.policy.vehicle.link user,insurance.policy.vehicle.link,insurance_management.group_insurance_user,cru,
+access_insurance_policy_vehicle_link_line_user,insurance.policy.vehicle.link.line user,insurance.policy.vehicle.link.line,insurance_management.group_insurance_user,crud,
