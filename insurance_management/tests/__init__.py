@@ -17,3 +17,4 @@ from . import test_import
 from . import test_claims
 from . import test_sureties
 from . import test_dashboard
+from . import test_odoo20

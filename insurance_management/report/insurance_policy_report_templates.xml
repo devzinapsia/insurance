@@ -5,7 +5,6 @@
         <field name="model">insurance.policy</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">insurance_management.report_insurance_policy</field>
-        <field name="report_file">insurance_management.report_insurance_policy</field>
         <field name="print_report_name">'Policy - %s' % (object.policy_number or object.name)</field>
         <field name="binding_model_id" ref="model_insurance_policy"/>
         <field name="binding_type">report</field>
@@ -16,7 +15,6 @@
         <field name="model">insurance.policy</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">insurance_management.report_insurance_policy_list</field>
-        <field name="report_file">insurance_management.report_insurance_policy_list</field>
         <field name="print_report_name">'Policies in force'</field>
         <field name="binding_model_id" ref="model_insurance_policy"/>
         <field name="binding_type">report</field>
@@ -169,9 +167,7 @@
     </template>
 
     <template id="report_insurance_policy_list">
-        <t t-call="web.html_container">
-            <t t-set="o" t-value="docs[:1]"/>
-            <t t-set="company" t-value="docs[:1].company_id or env.company"/>
+        <t t-call="web.html_container" o="docs[:1]" company="docs[:1].company_id or env.company">
             <t t-call="web.external_layout">
                 <div class="page">
                     <h2>Policies in force</h2>

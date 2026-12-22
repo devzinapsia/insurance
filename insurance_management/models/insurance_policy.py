@@ -92,9 +92,9 @@ SURETY_OPEN_STATES = ("issued", "delivered")
 class InsurancePolicy(models.Model):
     _name = "insurance.policy"
     _description = "Insurance policy"
-    _inherit = ["mail.thread", "mail.activity.mixin", "analytic.mixin"]
+    _inherit = ["insurance.tracking.mixin", "mail.activity.mixin", "analytic.mixin"]
     _order = "date_to desc, id desc"
-    _rec_names_search = ["name", "policy_number"]
+    _rec_names_search = ("name", "policy_number")
     _check_company_auto = True
 
     name = fields.Char(
@@ -375,7 +375,7 @@ class InsurancePolicy(models.Model):
     billing_mode = fields.Selection(
         selection=BILLING_MODES,
         string="Billing mode",
-        compute="_compute_accounting_defaults",
+        compute="_compute_billing_mode",
         store=True,
         readonly=False,
         precompute=True,
@@ -387,7 +387,7 @@ class InsurancePolicy(models.Model):
     accrual_method = fields.Selection(
         selection=ACCRUAL_METHODS,
         string="Accrual method",
-        compute="_compute_accounting_defaults",
+        compute="_compute_accrual_method",
         store=True,
         readonly=False,
         precompute=True,
@@ -398,7 +398,7 @@ class InsurancePolicy(models.Model):
     payment_mode_id = fields.Many2one(
         comodel_name="insurance.payment.mode",
         string="Payment mode",
-        compute="_compute_accounting_defaults",
+        compute="_compute_payment_mode_id",
         store=True,
         readonly=False,
         precompute=True,
@@ -766,11 +766,23 @@ class InsurancePolicy(models.Model):
             policy.premium_with_endorsements = policy.premium_total + policy.endorsement_premium_total
 
     @api.depends("branch_id", "company_id")
-    def _compute_accounting_defaults(self):
+    def _compute_billing_mode(self):
         for policy in self:
             company = policy.company_id or self.env.company
             policy.billing_mode = policy.branch_id.billing_mode or company.insurance_billing_mode or "policy"
+
+    # One method per field: Odoo 20 does not compute the other fields of a
+    # shared method when one of them is given at creation.
+    @api.depends("branch_id", "company_id")
+    def _compute_accrual_method(self):
+        for policy in self:
+            company = policy.company_id or self.env.company
             policy.accrual_method = company.insurance_accrual_method or "module"
+
+    @api.depends("branch_id", "company_id")
+    def _compute_payment_mode_id(self):
+        for policy in self:
+            company = policy.company_id or self.env.company
             if not policy.payment_mode_id or policy.payment_mode_id.company_id != company:
                 policy.payment_mode_id = company.insurance_default_payment_mode_id
 
@@ -1776,11 +1788,7 @@ class InsurancePolicy(models.Model):
         (not started ones start on their start date), in batches of
         configurable size, committing after each batch."""
         today = self._get_today()
-        batch_size = int(
-            self.env["ir.config_parameter"].sudo().get_param(
-                "insurance_management.cron_batch_size", DEFAULT_BATCH_SIZE
-            )
-        ) or DEFAULT_BATCH_SIZE
+        batch_size = self.env["ir.config_parameter"].sudo().get_int("insurance_management.cron_batch_size", DEFAULT_BATCH_SIZE) or DEFAULT_BATCH_SIZE
         policies = self.sudo().search([("state", "in", CONFIRMED_STATES)], order="date_to, id")
         remaining = len(policies)
         for start in range(0, len(policies), batch_size):

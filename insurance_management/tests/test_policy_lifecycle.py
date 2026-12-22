@@ -158,9 +158,10 @@ class TestPolicyLifecycle(InsuranceCommon):
         self.env.flush_all()
         self.env.cr.flush()
         policy.invalidate_recordset(["message_ids"])
-        tracked = policy.message_ids.tracking_value_ids.filtered(lambda t: t.field_id.name == "premium_total")
-        self.assertTrue(tracked)
-        self.assertEqual((tracked[0].old_value_float, tracked[0].new_value_float), (1210.0, 1500.0))
+        tracked = self._shown_body(policy.message_ids[0])
+        self.assertIn("1,210.00", tracked)
+        self.assertIn("1,500.00", tracked)
+        self.assertIn("(Total premium)", tracked)
 
     def test_moving_end_date_updates_state(self):
         policy = self._create_policy()

@@ -1,15 +1,14 @@
-import base64
 from datetime import date
 
 from freezegun import freeze_time
 
 from odoo.exceptions import AccessError
 from odoo.tests import Form, new_test_user, tagged
-from odoo.tools import convert_file
+from odoo.tools import BinaryBytes, convert_file
 
 from .common import InsuranceCommon
 
-PDF = base64.b64encode(b"%PDF-1.4 test document")
+PDF = BinaryBytes(b"%PDF-1.4 test document")
 
 
 @tagged("post_install", "-at_install")
@@ -71,14 +70,14 @@ class TestDocuments(InsuranceCommon):
         attachment = self.policy.attachment_ids
         self.assertEqual(attachment.name, "policy.pdf")
         self.assertEqual(attachment.insurance_document_type_id, self.type_policy)
-        self.assertEqual(attachment.raw, b"%PDF-1.4 test document")
+        self.assertEqual(attachment.raw.content, b"%PDF-1.4 test document")
         self.assertIn("policy.pdf", self.policy.message_ids[0].body)
 
     def test_chatter_attachments_are_counted(self):
         self._upload(self.policy, self.insurance_user, self.type_policy)
         # A file attached from the chatter: no document type.
         chatter_file = self.env["ir.attachment"].with_user(self.insurance_user).create(
-            {"name": "photo.jpg", "datas": PDF, "res_model": "insurance.policy", "res_id": self.policy.id}
+            {"name": "photo.jpg", "raw": PDF.content, "res_model": "insurance.policy", "res_id": self.policy.id}
         )
         self.policy.message_post(body="See attached", attachment_ids=chatter_file.ids)
         self.policy.invalidate_recordset(["document_count", "attachment_ids"])

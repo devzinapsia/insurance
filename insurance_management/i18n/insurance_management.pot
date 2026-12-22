@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-28 11:04+0000\n"
 "PO-Revision-Date: 2026-11-28 11:04+0000\n"
@@ -77,13 +77,13 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_claim_stale
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"claimed\" t-value=\"object._get_mail_amount('amount_claimed')\"/>\n"
-"<t t-set=\"pending\" t-value=\"object._get_mail_amount('amount_pending')\"/>\n"
+"<t t-set=\"claimed\" t-value=\"object._get_mail_amount('amount_claimed')\"></t>\n"
+"<t t-set=\"pending\" t-value=\"object._get_mail_amount('amount_pending')\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #b54708;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"ctx.get('insurance_recipient_name') or ''\">Marc Demo</t>,</p>\n"
@@ -139,13 +139,13 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_policy_expired
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"days_left\" t-value=\"ctx.get('insurance_days_left')\"/>\n"
-"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"/>\n"
+"<t t-set=\"days_left\" t-value=\"ctx.get('insurance_days_left')\"></t>\n"
+"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #b42318;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"ctx.get('insurance_recipient_name') or ''\">Marc Demo</t>,</p>\n"
@@ -214,13 +214,13 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_policy_expiry_notice
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"days_left\" t-value=\"ctx.get('insurance_days_left')\"/>\n"
-"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"/>\n"
+"<t t-set=\"days_left\" t-value=\"ctx.get('insurance_days_left')\"></t>\n"
+"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #b45309;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"ctx.get('insurance_recipient_name') or ''\">Marc Demo</t>,</p>\n"
@@ -293,13 +293,13 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_installment_unpaid
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"installment\" t-value=\"object._get_mail_installment()\"/>\n"
-"<t t-set=\"amount_text\" t-value=\"object._get_mail_installment_amount()\"/>\n"
+"<t t-set=\"installment\" t-value=\"object._get_mail_installment()\"></t>\n"
+"<t t-set=\"amount_text\" t-value=\"object._get_mail_installment_amount()\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #b42318;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"ctx.get('insurance_recipient_name') or ''\">Marc Demo</t>,</p>\n"
@@ -362,12 +362,12 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_policy_renewal_request
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"/>\n"
+"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #1f4e79;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"object.producer_id.name or ''\">Producer</t>,</p>\n"
@@ -404,10 +404,10 @@ msgid ""
 "    </td></tr>\n"
 "    <tr><td style=\"padding:20px 24px 24px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Thank you in advance.</p>\n"
-"        <p style=\"margin:0;\">Kind regards,<br/>\n"
+"        <p style=\"margin:0;\">Kind regards,<br>\n"
 "            <strong t-out=\"object.company_id.name or ''\">My Company</strong>\n"
-"            <t t-if=\"object.company_id.email\"><br/><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
-"            <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
+"            <t t-if=\"object.company_id.email\"><br><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
+"            <t t-if=\"object.company_id.phone\"><br><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
 "        </p>\n"
 "    </td></tr>\n"
 "</table>\n"
@@ -421,12 +421,12 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_policy_non_renewal
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"/>\n"
+"<t t-set=\"insured_objects\" t-value=\"object._get_mail_objects()\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #b42318;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"object.producer_id.name or ''\">Producer</t>,</p>\n"
@@ -461,10 +461,10 @@ msgid ""
 "    </td></tr>\n"
 "    <tr><td style=\"padding:20px 24px 24px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Please confirm that you have received this instruction.</p>\n"
-"        <p style=\"margin:0;\">Kind regards,<br/>\n"
+"        <p style=\"margin:0;\">Kind regards,<br>\n"
 "            <strong t-out=\"object.company_id.name or ''\">My Company</strong>\n"
-"            <t t-if=\"object.company_id.email\"><br/><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
-"            <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
+"            <t t-if=\"object.company_id.email\"><br><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
+"            <t t-if=\"object.company_id.phone\"><br><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
 "        </p>\n"
 "    </td></tr>\n"
 "</table>\n"
@@ -478,13 +478,13 @@ msgstr ""
 #: model:mail.template,body_html:insurance_management.mail_template_surety_release_request
 msgid ""
 "<div style=\"margin:0; padding:0; background-color:#f3f4f6;\">\n"
-"<t t-set=\"recipient\" t-value=\"object._get_surety_release_recipient()\"/>\n"
-"<t t-set=\"amount\" t-value=\"object._get_mail_surety_amount()\"/>\n"
+"<t t-set=\"recipient\" t-value=\"object._get_surety_release_recipient()\"></t>\n"
+"<t t-set=\"amount\" t-value=\"object._get_mail_surety_amount()\"></t>\n"
 "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f3f4f6;\">\n"
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #1f4e79;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"recipient.name or ''\">Beneficiary</t>,</p>\n"
@@ -521,10 +521,10 @@ msgid ""
 "    </td></tr>\n"
 "    <tr><td style=\"padding:20px 24px 24px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Thank you in advance.</p>\n"
-"        <p style=\"margin:0;\">Kind regards,<br/>\n"
+"        <p style=\"margin:0;\">Kind regards,<br>\n"
 "            <strong t-out=\"object.company_id.name or ''\">My Company</strong>\n"
-"            <t t-if=\"object.company_id.email\"><br/><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
-"            <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
+"            <t t-if=\"object.company_id.email\"><br><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
+"            <t t-if=\"object.company_id.phone\"><br><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
 "        </p>\n"
 "    </td></tr>\n"
 "</table>\n"
@@ -542,7 +542,7 @@ msgid ""
 "<tr><td align=\"center\" style=\"padding:24px 12px;\">\n"
 "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif; color:#1f2937;\">\n"
 "    <tr><td style=\"padding:20px 24px; border-bottom:3px solid #1f4e79;\">\n"
-"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\"/>\n"
+"        <img t-att-src=\"'%s/logo.png?company=%s' % (object.get_base_url(), object.company_id.id)\" t-att-alt=\"object.company_id.name\" height=\"40\" style=\"height:40px; max-width:200px; border:0; display:block;\">\n"
 "    </td></tr>\n"
 "    <tr><td style=\"padding:24px 24px 8px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Hello <t t-out=\"object.producer_id.name or ''\">Producer</t>,</p>\n"
@@ -575,10 +575,10 @@ msgid ""
 "    </td></tr>\n"
 "    <tr><td style=\"padding:20px 24px 24px 24px; font-size:15px; line-height:22px;\">\n"
 "        <p style=\"margin:0 0 16px 0;\">Thank you.</p>\n"
-"        <p style=\"margin:0;\">Kind regards,<br/>\n"
+"        <p style=\"margin:0;\">Kind regards,<br>\n"
 "            <strong t-out=\"object.company_id.name or ''\">My Company</strong>\n"
-"            <t t-if=\"object.company_id.email\"><br/><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
-"            <t t-if=\"object.company_id.phone\"><br/><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
+"            <t t-if=\"object.company_id.email\"><br><t t-out=\"object.company_id.email\">info@example.com</t></t>\n"
+"            <t t-if=\"object.company_id.phone\"><br><t t-out=\"object.company_id.phone\">+54 11 0000-0000</t></t>\n"
 "        </p>\n"
 "    </td></tr>\n"
 "</table>\n"
@@ -1736,11 +1736,6 @@ msgid "Commercial comprehensive"
 msgstr ""
 
 #. module: insurance_management
-#: model:ir.model,name:insurance_management.model_res_company
-msgid "Companies"
-msgstr ""
-
-#. module: insurance_management
 #: model:ir.model.fields,field_description:insurance_management.field_insurance_accrual_line__company_id
 #: model:ir.model.fields,field_description:insurance_management.field_insurance_branch__company_id
 #: model:ir.model.fields,field_description:insurance_management.field_insurance_claim__company_id
@@ -2862,18 +2857,6 @@ msgstr ""
 #. module: insurance_management
 #: model:ir.model.fields,help:insurance_management.field_insurance_claim__user_id
 msgid "Follows the claim and receives the reminders when it has no movement."
-msgstr ""
-
-#. module: insurance_management
-#: model:ir.model.fields,help:insurance_management.field_insurance_branch__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_claim__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_document_type__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_endorsement__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_endorsement_type__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_insured_item__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_payment_mode__activity_type_icon
-#: model:ir.model.fields,help:insurance_management.field_insurance_policy__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: insurance_management
@@ -5546,18 +5529,6 @@ msgid ""
 msgstr ""
 
 #. module: insurance_management
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_branch__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_claim__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_document_type__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_endorsement__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_endorsement_type__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_insured_item__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_payment_mode__rating_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_policy__rating_ids
-msgid "Ratings"
-msgstr ""
-
-#. module: insurance_management
 #: model_terms:ir.ui.view,arch_db:insurance_management.insurance_import_view_form
 msgid "Read file"
 msgstr ""
@@ -7188,30 +7159,6 @@ msgid ""
 msgstr ""
 
 #. module: insurance_management
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_branch__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_claim__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_document_type__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_endorsement__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_endorsement_type__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_insured_item__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_payment_mode__website_message_ids
-#: model:ir.model.fields,field_description:insurance_management.field_insurance_policy__website_message_ids
-msgid "Website Messages"
-msgstr ""
-
-#. module: insurance_management
-#: model:ir.model.fields,help:insurance_management.field_insurance_branch__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_claim__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_document_type__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_endorsement__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_endorsement_type__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_insured_item__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_payment_mode__website_message_ids
-#: model:ir.model.fields,help:insurance_management.field_insurance_policy__website_message_ids
-msgid "Website communication history"
-msgstr ""
-
-#. module: insurance_management
 #: model_terms:ir.ui.view,arch_db:insurance_management.insurance_endorsement_view_form
 msgid "What changes and why..."
 msgstr ""
@@ -7461,4 +7408,51 @@ msgstr ""
 #. module: insurance_management
 #: model:mail.template,subject:insurance_management.mail_template_installment_unpaid
 msgid "{{ object._get_unpaid_subject() }}"
+msgstr ""
+
+#. module: insurance_management
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_branch__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_claim__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_document_type__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_endorsement__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_endorsement_type__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_insured_item__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_payment_mode__activity_plans_ids
+#: model:ir.model.fields,field_description:insurance_management.field_insurance_policy__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: insurance_management
+#: model:ir.model.fields,help:insurance_management.field_insurance_branch__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_claim__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_document_type__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_endorsement__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_endorsement_type__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_insured_item__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_payment_mode__activity_type_icon
+#: model:ir.model.fields,help:insurance_management.field_insurance_policy__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: insurance_management
+#: model:res.groups.privilege,placeholder:insurance_management.res_groups_privilege_insurance
+msgid "No"
+msgstr ""
+
+#. module: insurance_management
+#. odoo-python
+#: code:addons/insurance_management/models/insurance_tracking_mixin.py:0
+msgid "Restricted information updated"
+msgstr ""
+
+#. module: insurance_management
+#: model:ir.model.fields,field_description:insurance_management.field_mail_mail__insurance_restricted_trackings
+#: model:ir.model.fields,field_description:insurance_management.field_mail_message__insurance_restricted_trackings
+msgid "Restricted insurance changes"
+msgstr ""
+
+#. module: insurance_management
+#: model:ir.model.fields,help:insurance_management.field_mail_mail__insurance_restricted_trackings
+#: model:ir.model.fields,help:insurance_management.field_mail_message__insurance_restricted_trackings
+msgid "Changes of insurance fields with access groups, shown only to the users who can read them."
 msgstr ""

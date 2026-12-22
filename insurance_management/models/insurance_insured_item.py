@@ -11,7 +11,7 @@ class InsuranceInsuredItem(models.Model):
 
     _name = "insurance.insured.item"
     _description = "Insurable item"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["insurance.tracking.mixin", "mail.activity.mixin"]
     _order = "name, id"
     _check_company_auto = True
 

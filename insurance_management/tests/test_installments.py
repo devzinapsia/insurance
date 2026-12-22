@@ -157,7 +157,7 @@ class TestInstallments(InsuranceAccountingCommon):
         bill.action_post()
         self.assertEqual(len(policy.accrual_line_ids), 12)
         self.assertEqual(sum(policy.accrual_line_ids.mapped("amount")), 1260000.0)
-        self.assertEqual(installments[0].payment_id.state, "in_process", "Payment kept, partially reconciled")
+        self.assertEqual(installments[0].payment_id.state, "paid", "Payment kept, partially reconciled")
 
     def test_bill_cancelled_releases_installments(self):
         policy = self._policy(payment_mode_id=self.manual_mode.id)
@@ -212,7 +212,7 @@ class TestInstallmentPayments(InsuranceAccountingCommon):
         self.assertTrue(first.payment_id)
         # Posted on the outstanding account: "in process" until the bank
         # statement is reconciled.
-        self.assertIn(first.payment_id.state, ("in_process", "paid"))
+        self.assertIn(first.payment_id.state, ("paid", "reconciled"))
         self.assertEqual(first.payment_id.amount, first.amount)
         self.assertFalse(
             {"insurance_installment_id", "insurance_policy_id"} & set(first.payment_id._fields),
@@ -257,7 +257,7 @@ class TestInstallmentPayments(InsuranceAccountingCommon):
         later.action_generate_payments()
         retry = first.payment_id
         self.assertNotEqual(retry, rejected)
-        self.assertIn(retry.state, ("in_process", "paid"))
+        self.assertIn(retry.state, ("paid", "reconciled"))
         self.assertEqual(retry.amount, first.amount)
         self.assertTrue(first.move_line_id.reconciled)
         self.assertEqual(first.state, "paid")

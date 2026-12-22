@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form string="Insurance dashboard" create="0" delete="0" edit="0">
                 <header>
-                    <button name="action_refresh" type="object" string="Refresh" icon="fa-refresh"/>
+                    <button name="action_refresh" type="object" string="Refresh" icon="refresh"/>
                 </header>
                 <field name="company_currency_id" invisible="1"/>
                 <h3 class="mt-0">Policy expiration</h3>

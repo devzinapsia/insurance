@@ -47,7 +47,7 @@ class InsuranceEndorsement(models.Model):
 
     _name = "insurance.endorsement"
     _description = "Insurance endorsement"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["insurance.tracking.mixin", "mail.activity.mixin"]
     _order = "effective_date desc, id desc"
     _check_company_auto = True
 

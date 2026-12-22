@@ -1,4 +1,3 @@
-import base64
 import io
 import json
 import logging
@@ -6,7 +5,7 @@ from datetime import date, datetime
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_round
+from odoo.tools import SQL, float_round
 from odoo.tools.translate import LazyTranslate
 
 _lt = LazyTranslate(__name__)
@@ -198,7 +197,7 @@ class InsuranceImport(models.Model):
         attachment = self.env["ir.attachment"].create(
             {
                 "name": "insurance_import_template.xlsx",
-                "datas": base64.b64encode(output.getvalue()),
+                "raw": output.getvalue(),
                 "res_model": self._name,
                 "res_id": self[:1].id,
                 "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -231,7 +230,7 @@ class InsuranceImport(models.Model):
         if not self.file:
             raise UserError(self.env._("Upload the Excel file first."))
         try:
-            workbook = openpyxl.load_workbook(io.BytesIO(base64.b64decode(self.file)), read_only=True, data_only=True)
+            workbook = openpyxl.load_workbook(io.BytesIO(self.file.content), read_only=True, data_only=True)
         except Exception as error:
             raise UserError(self.env._("The file is not a valid Excel (.xlsx) file: %(error)s", error=error)) from error
         sheets = workbook.worksheets
@@ -297,9 +296,7 @@ class InsuranceImport(models.Model):
 
     @api.model
     def _get_batch_size(self):
-        return int(
-            self.env["ir.config_parameter"].sudo().get_param("insurance_management.cron_batch_size", 200)
-        ) or 200
+        return self.env["ir.config_parameter"].sudo().get_int("insurance_management.cron_batch_size", 200) or 200
 
     @api.model
     def _cron_process_imports(self):
@@ -376,7 +373,14 @@ class InsuranceImportLine(models.Model):
         Partner = self.env["res.partner"]
         domain = [(flag, "=", True), "|", ("company_id", "=", False), ("company_id", "=", self.company_id.id)]
         compact = value.replace("-", "").replace(".", "").replace(" ", "")
-        partner = Partner.search(domain + [("vat", "in", [value, compact])], limit=2) if compact.isdigit() else Partner
+        partner = Partner
+        if compact.isdigit():
+            partner = Partner.search(domain + [("vat", "in", [value, compact])], limit=2)
+            if not partner:
+                # A person's CUIL is kept apart from the VAT, in a field without search.
+                query = Partner._search(domain)
+                query.add_where(SQL("%s ->> 'AR_CUIL' = %s", query.table.additional_identifiers, compact))
+                partner = Partner.browse(query)
         if not partner:
             partner = Partner.search(domain + [("name", "=ilike", value)], limit=2)
         if len(partner) != 1:

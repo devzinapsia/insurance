@@ -1,4 +1,3 @@
-import base64
 from datetime import date
 
 from odoo import Command
@@ -39,7 +38,7 @@ class TestSureties(InsuranceClaimCommon):
         return self.env["ir.attachment"].create(
             {
                 "name": "release.pdf",
-                "datas": base64.b64encode(b"release"),
+                "raw": b"release",
                 "res_model": "insurance.policy",
                 "res_id": policy.id,
                 "insurance_document_type_id": self.release_type.id,

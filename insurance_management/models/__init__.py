@@ -1,4 +1,5 @@
 from . import insurance_tools
+from . import insurance_tracking_mixin
 from . import res_company
 from . import insurance_branch
 from . import insurance_policy_tag

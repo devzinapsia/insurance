@@ -23,14 +23,14 @@
         <field name="arch" type="xml">
             <form string="Policy import">
                 <header>
-                    <button name="action_download_template" type="object" string="Download template" icon="fa-download"/>
+                    <button name="action_download_template" type="object" string="Download template" icon="download"/>
                     <button name="action_read_file" type="object" string="Read file" class="btn-primary" invisible="not file or state == 'done'"/>
                     <button name="action_process" type="object" string="Process now" class="btn-primary" invisible="state != 'ready'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_policies" type="object" class="oe_stat_button" icon="fa-shield" invisible="done_count + skipped_count == 0">
+                        <button name="action_view_policies" type="object" class="oe_stat_button" icon="security" invisible="done_count + skipped_count == 0">
                             <field name="done_count" widget="statinfo" string="Imported"/>
                         </button>
                     </div>

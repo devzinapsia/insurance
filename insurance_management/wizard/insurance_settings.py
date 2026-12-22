@@ -334,9 +334,7 @@ class InsuranceSettings(models.TransientModel):
                 values[name] = self._to_form_value(self._fields[name], company[company_field])
         user_group, see_amounts = self._get_amount_groups()
         values["hide_costs"] = see_amounts not in user_group.sudo().all_implied_ids
-        values["batch_size"] = int(
-            self.env["ir.config_parameter"].sudo().get_param(BATCH_SIZE_PARAM, DEFAULT_BATCH_SIZE)
-        )
+        values["batch_size"] = self.env["ir.config_parameter"].sudo().get_int(BATCH_SIZE_PARAM, DEFAULT_BATCH_SIZE)
         return values
 
     def action_save(self):
@@ -359,7 +357,7 @@ class InsuranceSettings(models.TransientModel):
             user_group.sudo()._remove_group(see_amounts.sudo())
         else:
             user_group.sudo()._apply_group(see_amounts.sudo())
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_int(
             BATCH_SIZE_PARAM, max(self.batch_size, 1)
         )
         return {"type": "ir.actions.client", "tag": "soft_reload"}

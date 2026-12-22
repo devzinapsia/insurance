@@ -469,6 +469,8 @@ What comes next
   comparison, coverage certificates for third parties, producer portal,
   automatic insured payroll (endorsements on hiring and leaving).
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::

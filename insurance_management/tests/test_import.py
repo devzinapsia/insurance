@@ -1,10 +1,10 @@
-import base64
 import io
 from datetime import date
 
 import openpyxl
 
 from odoo.tests import tagged
+from odoo.tools import BinaryBytes
 
 from odoo.addons.insurance_management.models.insurance_import import SHEETS
 
@@ -31,7 +31,7 @@ class TestImport(InsuranceAccountingCommon):
                 sheet.append([row.get(column) for column in columns])
         output = io.BytesIO()
         workbook.save(output)
-        return base64.b64encode(output.getvalue())
+        return BinaryBytes(output.getvalue())
 
     def _policy_row(self, **values):
         row = {
@@ -61,7 +61,7 @@ class TestImport(InsuranceAccountingCommon):
     def test_template(self):
         action = self.env["insurance.import"].action_download_template()
         attachment = self.env["ir.attachment"].browse(int(action["url"].split("/")[3].split("?")[0]))
-        workbook = openpyxl.load_workbook(io.BytesIO(base64.b64decode(attachment.datas)))
+        workbook = openpyxl.load_workbook(io.BytesIO(attachment.raw.content))
         self.assertEqual(len(workbook.worksheets), 3)
         self.assertEqual(workbook.worksheets[0]["A1"].value, "policy_number")
         self.assertEqual(workbook.worksheets[1]["D1"].value, "name")

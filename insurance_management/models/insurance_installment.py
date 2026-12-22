@@ -384,9 +384,7 @@ class InsuranceInstallment(models.Model):
     @api.model
     def _cron_process_installments(self):
         today = fields.Date.context_today(self)
-        batch_size = int(
-            self.env["ir.config_parameter"].sudo().get_param("insurance_management.cron_batch_size", 200)
-        ) or 200
+        batch_size = self.env["ir.config_parameter"].sudo().get_int("insurance_management.cron_batch_size", 200) or 200
         installments = self.sudo().search(
             [("state", "in", ("pending", "scheduled", "overdue")), ("historical", "=", False), ("due_date", "<=", today)],
             order="due_date, id",

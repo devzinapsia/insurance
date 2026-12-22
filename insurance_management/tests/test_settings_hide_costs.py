@@ -76,11 +76,63 @@ class TestSettingsAndHideCosts(InsuranceCommon):
         self.env.cr.flush()
         self._save_settings(hide_costs=True)
         self.policy.invalidate_recordset(["message_ids"])
-        trackings = self.policy.message_ids.sudo().tracking_value_ids
-        self.assertTrue(trackings.filtered(lambda t: t.field_id.name == "premium_total"))
-        visible = trackings._filter_has_field_access(self.env(user=self.insurance_user))
-        self.assertFalse(visible.filtered(lambda t: t.field_id.name == "premium_total"))
-        self.assertTrue(visible.filtered(lambda t: t.field_id.name == "renewal_type"))
+        message = self.policy.message_ids[0]
+        # Neither the chatter nor a direct read gives the amount to the user.
+        for text in (
+            self._shown_body(message, self.insurance_user),
+            str(message.with_user(self.insurance_user).read(["body"])[0]["body"]),
+        ):
+            self.assertNotIn("2,000.00", text)
+            self.assertNotIn("Total premium", text)
+            self.assertIn("(Renewal type)", text)
+        self.assertNotIn("2,000.00", str(message.body))
+        with self.assertRaises(AccessError):
+            message.with_user(self.insurance_user).read(["insurance_restricted_trackings"])
+        shown = self._shown_body(message, self.insurance_manager)
+        self.assertIn("2,000.00", shown)
+        self.assertIn("(Renewal type)", shown)
+
+    def test_message_with_only_hidden_changes(self):
+        self.policy.action_confirm()
+        self.env.cr.flush()
+        self.policy.with_context(insurance_endorsement_write=True).write({"premium_total": 2000})
+        self.env.cr.flush()
+        self._save_settings(hide_costs=True)
+        self.policy.invalidate_recordset(["message_ids"])
+        message = self.policy.message_ids[0]
+        hidden = self._shown_body(message, self.insurance_user)
+        self.assertIn("Restricted information updated", hidden)
+        self.assertNotIn("2,000.00", hidden)
+        shown = self._shown_body(message, self.insurance_manager)
+        self.assertIn("2,000.00", shown)
+        self.assertNotIn("Restricted information updated", shown)
+
+    def test_hidden_object_amounts(self):
+        self.policy.action_confirm()
+        truck = self.policy.object_ids
+        self._endorse(
+            self.policy, "increase_sum",
+            lines=[{"operation": "change", "object_id": truck.id, "sum_insured": 123456, "coverage": "All risks"}],
+        )
+        self.env.cr.flush()
+        self._save_settings(hide_costs=True)
+        self.policy.invalidate_recordset(["message_ids"])
+        messages = self.policy.message_ids
+        hidden = " ".join(self._shown_body(message, self.insurance_user) for message in messages)
+        self.assertIn("All risks", hidden)
+        self.assertNotIn("123,456.00", hidden)
+        shown = " ".join(self._shown_body(message, self.insurance_manager) for message in messages)
+        self.assertIn("123,456.00", shown)
+
+    def test_restricted_tracked_fields_use_the_mixin(self):
+        """Odoo 20 writes tracked changes in the body: every insurance model
+        tracking a field with access groups must keep them apart."""
+        for name, model in self.env.items():
+            if not name.startswith("insurance.") or model._abstract:
+                continue
+            restricted = [f.name for f in model._fields.values() if getattr(f, "tracking", None) and f.groups]
+            if restricted:
+                self.assertTrue(hasattr(model, "_insurance_restricted_trackings"), (name, restricted))
 
     def test_user_without_amounts_can_still_work(self):
         """Renewing and adding objects copy / log amounts as superuser."""
@@ -117,7 +169,7 @@ class TestSettingsAndHideCosts(InsuranceCommon):
         self.assertEqual(company.insurance_non_renewal_send_mode, "automatic")
         self.assertEqual(company.insurance_non_renewal_days, 25)
         self.assertEqual(
-            self.env["ir.config_parameter"].sudo().get_param("insurance_management.cron_batch_size"), "50"
+            self.env["ir.config_parameter"].sudo().get_int("insurance_management.cron_batch_size"), 50
         )
         # New policies take the non-renewal defaults of the company.
         new_policy = self._create_policy(policy_number="NEW")

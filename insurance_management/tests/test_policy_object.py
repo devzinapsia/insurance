@@ -92,10 +92,10 @@ class TestPolicyObject(InsuranceCommon):
         )
         self.assertEqual(truck.sum_insured, 120000)
         message = policy.message_ids.filtered(lambda m: "Truck AB123CD" in (m.body or ""))[:1]
-        trackings = {t.field_id.name: t for t in message.tracking_value_ids}
-        self.assertEqual(trackings["sum_insured"].old_value_float, 100000)
-        self.assertEqual(trackings["sum_insured"].new_value_float, 120000)
-        self.assertEqual(trackings["coverage"].new_value_char, "All risks")
+        shown = self._shown_body(message, self.insurance_user)
+        self.assertIn("100,000.00", shown)
+        self.assertIn("120,000.00", shown)
+        self.assertIn("All risks", shown)
         self.assertEqual(policy.sum_insured_total, 170000)
         # Adding an object is logged too, dated with the endorsement.
         endorsement = self._endorse(

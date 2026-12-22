@@ -2,6 +2,8 @@ from datetime import date
 
 from odoo.tests import TransactionCase, new_test_user
 
+from odoo.addons.mail.tools.discuss import Store
+
 
 class InsuranceCommon(TransactionCase):
     """Shared fixtures: a branch, an insurer, a producer and two users."""
@@ -37,6 +39,14 @@ class InsuranceCommon(TransactionCase):
             company_id=cls.company.id,
             company_ids=[cls.company.id],
         )
+
+    @classmethod
+    def _shown_body(cls, message, user=None):
+        """Body of the message as the chatter shows it to ``user``."""
+        message = message.with_user(user) if user else message
+        data = Store().add(message, "_store_message_fields").as_dict()["mail.message"]
+        # Non-breaking spaces of the amounts, to compare plain text.
+        return "".join(str(row["body"] or "") for row in data if row["id"] == message.id).replace("\xa0", " ")
 
     @classmethod
     def _policy_vals(cls, **values):

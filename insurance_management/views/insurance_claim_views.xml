@@ -51,13 +51,13 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-files-o">
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="content_copy">
                             <field name="document_count" widget="statinfo" string="Documents"/>
                         </button>
-                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-book" invisible="move_count == 0" groups="account.group_account_invoice,account.group_account_readonly">
+                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="book" invisible="move_count == 0" groups="account.group_account_invoice,account.group_account_readonly">
                             <field name="move_count" widget="statinfo" string="Journal entries"/>
                         </button>
-                        <button name="action_view_endorsements" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not endorsement_ids">
+                        <button name="action_view_endorsements" type="object" class="oe_stat_button" icon="edit_square" invisible="not endorsement_ids">
                             <div class="o_stat_info"><span class="o_stat_text">Endorsements</span></div>
                         </button>
                     </div>
@@ -139,14 +139,14 @@
                             <field name="description" placeholder="What happened, how and where..."/>
                         </page>
                         <page name="documents" string="Documents">
-                            <button name="action_open_document_upload" type="object" string="Upload document" icon="fa-upload" class="btn-secondary mb-2"/>
+                            <button name="action_open_document_upload" type="object" string="Upload document" icon="upload" class="btn-secondary mb-2"/>
                             <field name="attachment_ids" context="{'default_res_model': 'insurance.claim', 'default_res_id': id}">
                                 <list create="0" editable="bottom" decoration-warning="not insurance_document_type_id">
                                     <field name="name"/>
                                     <field name="insurance_document_type_id" options="{'no_create': True}"/>
                                     <field name="create_date" string="Uploaded on" readonly="1"/>
                                     <field name="create_uid" string="Uploaded by" widget="many2one_avatar_user" readonly="1"/>
-                                    <field name="datas" filename="name" widget="binary" string="File" readonly="1"/>
+                                    <field name="raw" filename="name" widget="binary" string="File" readonly="1"/>
                                 </list>
                             </field>
                             <div class="text-muted small">Claim report, photos, budgets, adjuster report. Files attached from the chatter also appear here; set their document type.</div>

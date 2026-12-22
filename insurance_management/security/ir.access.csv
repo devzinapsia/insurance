@@ -1,0 +1,50 @@
+id,name,model_id,group_id/id,operation,domain
+access_insurance_branch_user,insurance.branch user,insurance.branch,insurance_management.group_insurance_user,r,
+access_insurance_branch_manager,insurance.branch manager,insurance.branch,insurance_management.group_insurance_manager,crud,
+insurance_branch_company_rule,Insurance branch: multi-company,insurance.branch,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_policy_user,insurance.policy user,insurance.policy,insurance_management.group_insurance_user,crud,
+access_insurance_policy_accountant,insurance.policy accountant,insurance.policy,account.group_account_invoice,r,
+insurance_policy_company_rule,Insurance policy: multi-company,insurance.policy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_policy_object_user,insurance.policy.object user,insurance.policy.object,insurance_management.group_insurance_user,crud,
+insurance_policy_object_company_rule,Insured object: multi-company,insurance.policy.object,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_insured_item_user,insurance.insured.item user,insurance.insured.item,insurance_management.group_insurance_user,cru,
+access_insurance_insured_item_manager,insurance.insured.item manager,insurance.insured.item,insurance_management.group_insurance_manager,crud,
+insurance_insured_item_company_rule,Insurable item: multi-company,insurance.insured.item,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_policy_tag_user,insurance.policy.tag user,insurance.policy.tag,insurance_management.group_insurance_user,cru,
+access_insurance_policy_tag_manager,insurance.policy.tag manager,insurance.policy.tag,insurance_management.group_insurance_manager,crud,
+access_insurance_policy_non_renewal_user,insurance.policy.non.renewal user,insurance.policy.non.renewal,insurance_management.group_insurance_user,cru,
+access_insurance_settings_manager,insurance.settings manager,insurance.settings,insurance_management.group_insurance_manager,cru,
+access_insurance_policy_alert_user,insurance.policy.alert user,insurance.policy.alert,insurance_management.group_insurance_user,r,
+access_insurance_policy_alert_manager,insurance.policy.alert manager,insurance.policy.alert,insurance_management.group_insurance_manager,rd,
+insurance_policy_alert_company_rule,Insurance policy alert: multi-company,insurance.policy.alert,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_document_type_user,insurance.document.type user,insurance.document.type,insurance_management.group_insurance_user,r,
+access_insurance_document_type_manager,insurance.document.type manager,insurance.document.type,insurance_management.group_insurance_manager,crud,
+access_insurance_policy_document_upload_user,insurance.policy.document.upload user,insurance.policy.document.upload,insurance_management.group_insurance_user,cru,
+access_insurance_payment_mode_user,insurance.payment.mode user,insurance.payment.mode,insurance_management.group_insurance_user,r,
+access_insurance_payment_mode_manager,insurance.payment.mode manager,insurance.payment.mode,insurance_management.group_insurance_manager,crud,
+insurance_payment_mode_company_rule,Insurance payment mode: multi-company,insurance.payment.mode,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_endorsement_type_user,insurance.endorsement.type user,insurance.endorsement.type,insurance_management.group_insurance_user,r,
+access_insurance_endorsement_type_manager,insurance.endorsement.type manager,insurance.endorsement.type,insurance_management.group_insurance_manager,crud,
+access_insurance_endorsement_user,insurance.endorsement user,insurance.endorsement,insurance_management.group_insurance_user,crud,
+insurance_endorsement_company_rule,Insurance endorsement: multi-company,insurance.endorsement,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_endorsement_line_user,insurance.endorsement.line user,insurance.endorsement.line,insurance_management.group_insurance_user,crud,
+insurance_endorsement_line_company_rule,Insurance endorsement line: multi-company,insurance.endorsement.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_installment_user,insurance.installment user,insurance.installment,insurance_management.group_insurance_user,crud,
+access_insurance_installment_accountant,insurance.installment accountant,insurance.installment,account.group_account_invoice,ru,
+insurance_installment_company_rule,Insurance installment: multi-company,insurance.installment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_installment_generate_user,insurance.installment.generate user,insurance.installment.generate,insurance_management.group_insurance_user,cru,
+access_insurance_accrual_line_user,insurance.accrual.line user,insurance.accrual.line,insurance_management.group_insurance_user,r,
+access_insurance_accrual_line_accountant,insurance.accrual.line accountant,insurance.accrual.line,account.group_account_user,crud,
+insurance_accrual_line_company_rule,Insurance accrual line: multi-company,insurance.accrual.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_import_manager,insurance.import manager,insurance.import,insurance_management.group_insurance_manager,crud,
+insurance_import_company_rule,Insurance import: multi-company,insurance.import,,crud,"[('company_id', 'in', company_ids)]"
+access_insurance_import_line_manager,insurance.import.line manager,insurance.import.line,insurance_management.group_insurance_manager,crud,
+insurance_import_line_company_rule,Insurance import line: multi-company,insurance.import.line,,crud,"[('company_id', 'in', company_ids)]"
+access_insurance_cost_report_user,insurance.cost.report user,insurance.cost.report,insurance_management.group_insurance_user,r,
+insurance_cost_report_company_rule,Insurance cost report: multi-company,insurance.cost.report,,crud,"[('company_id', 'in', company_ids)]"
+access_insurance_policy_confirm_warning_user,insurance.policy.confirm.warning user,insurance.policy.confirm.warning,insurance_management.group_insurance_user,cru,
+access_insurance_claim_user,insurance.claim user,insurance.claim,insurance_management.group_insurance_user,crud,
+access_insurance_claim_accountant,insurance.claim accountant,insurance.claim,account.group_account_invoice,r,
+insurance_claim_company_rule,Insurance claim: multi-company,insurance.claim,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_insurance_claim_offset_user,insurance.claim.offset user,insurance.claim.offset,insurance_management.group_insurance_user,cru,
+access_insurance_dashboard_user,insurance.dashboard user,insurance.dashboard,insurance_management.group_insurance_user,cru,

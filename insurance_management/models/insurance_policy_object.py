@@ -188,9 +188,10 @@ class InsurancePolicyObject(models.Model):
             record.policy_id._message_log(
                 body=Markup("%s <b>%s</b>")
                 % (self.env._("Insured object added:"), record.name),
-                tracking_value_ids=record._prepare_tracking_values(
+                tracking_values=record._prepare_tracking_values(
                     dict.fromkeys(LOGGED_FIELDS, False), only_set=True
                 ),
+                message_type="tracking",
             )
         return records
 
@@ -217,7 +218,8 @@ class InsurancePolicyObject(models.Model):
                 record.policy_id._message_log(
                     body=Markup("%s <b>%s</b>")
                     % (self.env._("Insured object modified:"), record.name),
-                    tracking_value_ids=tracking,
+                    tracking_values=tracking,
+                    message_type="tracking",
                 )
         return res
 
@@ -236,26 +238,30 @@ class InsurancePolicyObject(models.Model):
     # -------------------------------------------------------------------------
 
     def _prepare_tracking_values(self, old_values, only_set=False):
-        """Build ``mail.tracking.value`` commands for the changed fields.
+        """Build the tracking values of the changed fields.
 
-        Tracking values keep a reference to this model's fields, so the
-        chatter applies each field's access groups when showing them.
+        They keep a reference to this model's fields, so the chatter of the
+        policy applies each field's access groups when showing them (see
+        ``insurance.tracking.mixin``).
         """
         self.ensure_one()
         # Read as superuser: users who cannot see amounts may still add or
         # edit objects; the chatter hides the amount trackings from them.
         self = self.sudo()
-        TrackingValue = self.env["mail.tracking.value"]
+        IrFields = self.env["ir.model.fields"]
         fields_info = self.fields_get(list(old_values), attributes=("type", "currency_field", "selection", "string"))
-        commands = []
+        trackings = []
         for fname, old_value in old_values.items():
             new_value = self[fname]
             if old_value == new_value or (only_set and not new_value):
                 continue
-            commands.append(
-                (0, 0, TrackingValue._create_tracking_values(old_value, new_value, fname, fields_info[fname], self))
-            )
-        return commands
+            info = {
+                **fields_info[fname],
+                "field_id": IrFields._get(self._name, fname).id,
+                "currency_id": self.currency_id.id,
+            }
+            trackings.append(self.policy_id._create_mail_tracking_values(old_value, new_value, fname, info))
+        return trackings
 
     def _exclude(self, date_end, reason):
         """Remove the objects from their policy, keeping them as history."""

@@ -81,10 +81,13 @@ class TestAlerts(InsuranceCommon):
 
     def test_notify_users_union(self):
         other = new_test_user(self.env, login="other", groups="base.group_user")
-        portal = new_test_user(self.env, login="portal_u", groups="base.group_portal")
+        portal = new_test_user(self.env, login="portal_u", groups="base.group_user")
         self.company.insurance_notify_user_ids = self.watcher | other
         self.branch.notify_user_ids = other
         policy = self._create_policy(user_id=self.responsible.id, notify_user_ids=[(6, 0, (self.watcher | portal).ids)])
+        # Became a portal user afterwards (it could not be chosen now).
+        portal.group_ids = self.env.ref("base.group_portal")
+        policy.invalidate_recordset(["notify_user_ids"])
         self.assertEqual(policy._get_notify_users(), self.watcher | other | self.responsible)
 
     # Thresholds -------------------------------------------------------------
@@ -264,7 +267,7 @@ class TestAlerts(InsuranceCommon):
         policies = self._policy(date(2026, 6, 10), policy_number="B1") | self._policy(
             date(2026, 6, 12), policy_number="B2"
         ) | self._policy(date(2026, 6, 14), policy_number="B3")
-        self.env["ir.config_parameter"].sudo().set_param("insurance_management.cron_batch_size", 2)
+        self.env["ir.config_parameter"].sudo().set_int("insurance_management.cron_batch_size", 2)
         # The cron processes the confirmed policies of every company, real data included.
         expected = self.Policy.sudo().search_count([("state", "in", CONFIRMED_STATES)])
         calls = []
@@ -278,7 +281,7 @@ class TestAlerts(InsuranceCommon):
     def test_cron_definition(self):
         cron = self.env.ref("insurance_management.ir_cron_insurance_policy_expiry")
         # A neutralized database (staging copies) deactivates every cron.
-        if not self.env["ir.config_parameter"].sudo().get_param("database.is_neutralized"):
+        if not self.env["ir.config_parameter"].sudo().get_bool("database.is_neutralized"):
             self.assertTrue(cron.active)
         self.assertEqual((cron.interval_number, cron.interval_type), (1, "days"))
         self.assertEqual(cron.nextcall.hour, 10, "07:00 in Argentina is 10:00 UTC")

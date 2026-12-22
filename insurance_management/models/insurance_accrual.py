@@ -183,9 +183,7 @@ class InsuranceAccrualLine(models.Model):
     @api.model
     def _cron_post_accruals(self):
         today = fields.Date.context_today(self)
-        batch_size = int(
-            self.env["ir.config_parameter"].sudo().get_param("insurance_management.cron_batch_size", 200)
-        ) or 200
+        batch_size = self.env["ir.config_parameter"].sudo().get_int("insurance_management.cron_batch_size", 200) or 200
         lines = self.sudo().search([("move_id", "=", False), ("date", "<=", today)], order="policy_id, date, id")
         policies = lines.policy_id
         remaining = len(policies)

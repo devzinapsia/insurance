@@ -54,9 +54,9 @@ class InsuranceClaim(models.Model):
 
     _name = "insurance.claim"
     _description = "Insurance claim"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["insurance.tracking.mixin", "mail.activity.mixin"]
     _order = "date_occurred desc, id desc"
-    _rec_names_search = ["name", "insurer_claim_number"]
+    _rec_names_search = ("name", "insurer_claim_number")
     _check_company_auto = True
 
     name = fields.Char(
@@ -1062,9 +1062,7 @@ class InsuranceClaim(models.Model):
         """Scheduled action: reminders of the claims without movement, in
         batches committed one by one (idempotent within the same day)."""
         today = self.env["insurance.policy"]._get_today()
-        batch_size = int(
-            self.env["ir.config_parameter"].sudo().get_param("insurance_management.cron_batch_size", DEFAULT_BATCH_SIZE)
-        ) or DEFAULT_BATCH_SIZE
+        batch_size = self.env["ir.config_parameter"].sudo().get_int("insurance_management.cron_batch_size", DEFAULT_BATCH_SIZE) or DEFAULT_BATCH_SIZE
         claims = self.sudo().search([("state", "in", OPEN_STATES)], order="id")
         remaining = len(claims)
         for start in range(0, len(claims), batch_size):

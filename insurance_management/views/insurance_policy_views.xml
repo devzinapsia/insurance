@@ -47,16 +47,16 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-files-o">
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="content_copy">
                             <field name="document_count" widget="statinfo" string="Documents"/>
                         </button>
-                        <button name="action_view_endorsements" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="endorsement_count == 0">
+                        <button name="action_view_endorsements" type="object" class="oe_stat_button" icon="edit_square" invisible="endorsement_count == 0">
                             <field name="endorsement_count" widget="statinfo" string="Endorsements"/>
                         </button>
-                        <button name="action_view_installments" type="object" class="oe_stat_button" icon="fa-calendar" invisible="installment_count == 0">
+                        <button name="action_view_installments" type="object" class="oe_stat_button" icon="calendar_today" icon_class="oi-filled" invisible="installment_count == 0">
                             <field name="installment_count" widget="statinfo" string="Installments"/>
                         </button>
-                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="invoice_count == 0" groups="account.group_account_invoice,account.group_account_readonly">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="edit_square" invisible="invoice_count == 0" groups="account.group_account_invoice,account.group_account_readonly">
                             <div class="o_stat_info">
                                 <span class="o_stat_text">Bills <field name="invoice_count" class="d-inline"/></span>
                                 <span class="o_stat_value" groups="insurance_management.group_insurance_see_amounts">
@@ -64,10 +64,10 @@
                                 </span>
                             </div>
                         </button>
-                        <button name="action_view_claims" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" invisible="claim_count == 0">
+                        <button name="action_view_claims" type="object" class="oe_stat_button" icon="warning" invisible="claim_count == 0">
                             <field name="claim_count" widget="statinfo" string="Claims"/>
                         </button>
-                        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="fa-history" invisible="renewal_count &lt;= 1">
+                        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="history" invisible="renewal_count &lt;= 1">
                             <field name="renewal_count" widget="statinfo" string="Renewals"/>
                         </button>
                     </div>
@@ -206,8 +206,8 @@
                         </page>
                         <page name="installments" string="Installments">
                             <div class="d-flex gap-2 mb-2">
-                                <button name="action_open_installment_generator" type="object" string="Generate installments" icon="fa-calendar" class="btn-secondary" invisible="state in ('cancelled', 'expired')"/>
-                                <button name="action_generate_payments" type="object" string="Generate payments" icon="fa-money" class="btn-secondary" invisible="state not in ('not_started', 'in_force', 'expiring') or installment_count == 0" groups="account.group_account_invoice"/>
+                                <button name="action_open_installment_generator" type="object" string="Generate installments" icon="calendar_today" icon_class="oi-filled" class="btn-secondary" invisible="state in ('cancelled', 'expired')"/>
+                                <button name="action_generate_payments" type="object" string="Generate payments" icon="payments" class="btn-secondary" invisible="state not in ('not_started', 'in_force', 'expiring') or installment_count == 0" groups="account.group_account_invoice"/>
                             </div>
                             <field name="installment_ids" context="{'default_policy_id': id}">
                                 <list editable="bottom" create="0" default_order="due_date, number, id"
@@ -269,14 +269,14 @@
                             </group>
                         </page>
                         <page name="documents" string="Documents">
-                            <button name="action_open_document_upload" type="object" string="Upload document" icon="fa-upload" class="btn-secondary mb-2"/>
+                            <button name="action_open_document_upload" type="object" string="Upload document" icon="upload" class="btn-secondary mb-2"/>
                             <field name="attachment_ids" context="{'default_res_model': 'insurance.policy', 'default_res_id': id}">
                                 <list create="0" editable="bottom" decoration-warning="not insurance_document_type_id">
                                     <field name="name"/>
                                     <field name="insurance_document_type_id" options="{'no_create': True}"/>
                                     <field name="create_date" string="Uploaded on" readonly="1"/>
                                     <field name="create_uid" string="Uploaded by" widget="many2one_avatar_user" readonly="1"/>
-                                    <field name="datas" filename="name" widget="binary" string="File" readonly="1"/>
+                                    <field name="raw" filename="name" widget="binary" string="File" readonly="1"/>
                                 </list>
                             </field>
                             <div class="text-muted small">Files attached from the chatter also appear here; set their document type.</div>

@@ -37,7 +37,7 @@ class InsurancePolicyDocumentUpload(models.TransientModel):
         self.env["ir.attachment"].create(
             {
                 "name": self.description or self.filename or self.document_type_id.name,
-                "datas": self.file,
+                "raw": self.file.content,
                 "res_model": record._name,
                 "res_id": record.id,
                 "insurance_document_type_id": self.document_type_id.id,

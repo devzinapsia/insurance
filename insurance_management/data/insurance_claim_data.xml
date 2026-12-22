@@ -26,7 +26,7 @@
         <record id="mail_activity_type_surety_release" model="mail.activity.type">
             <field name="name">Surety release</field>
             <field name="summary">Request the release of the surety bond</field>
-            <field name="icon">fa-handshake-o</field>
+            <field name="icon">handshake</field>
             <field name="res_model">insurance.policy</field>
         </record>
 
